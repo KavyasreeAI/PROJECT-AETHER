@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROJECT AETHER</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#eef7f6;
+ color:#183b42;
+}
+header{
+ padding:22px 7%;
+ background:#ffffff;
+ border-bottom:1px solid #d9e9e7;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.logo{font-size:23px;font-weight:bold}
+.logo span{color:#159b91}
+main{max-width:950px;margin:55px auto;padding:20px}
+.hero{text-align:center;margin-bottom:35px}
+.hero h1{font-size:42px;margin-bottom:10px}
+.hero p{color:#658087}
+.panel{
+ background:white;
+ padding:25px;
+ border-radius:18px;
+ box-shadow:0 8px 30px #183b4210;
+}
+textarea{
+ width:100%;
+ min-height:130px;
+ padding:15px;
+ border:1px solid #cbdedb;
+ border-radius:12px;
+ font-size:16px;
+ resize:vertical;
+}
+button{
+ background:#159b91;
+ color:white;
+ border:0;
+ padding:13px 25px;
+ border-radius:9px;
+ font-size:15px;
+ cursor:pointer;
+ margin-top:15px;
+}
+#output{
+ margin-top:20px;
+ padding:18px;
+ background:#f0f8f7;
+ border-radius:10px;
+ min-height:65px;
+ white-space:pre-wrap;
+}
+.features{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:15px;
+ margin-top:25px;
+}
+.feature{
+ background:white;
+ padding:20px;
+ border-radius:12px;
+ border:1px solid #dcebe9;
+}
+footer{text-align:center;padding:30px;color:#789094}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">PROJECT <span>AETHER</span></div>
+ <div>Prototype 1.0</div>
+</header>
+
+<main>
+ <section class="hero">
+  <h1>Universal Intelligence</h1>
+  <p>One unified workspace for intelligent interaction.</p>
+ </section>
+
+ <section class="panel">
+  <h2>AETHER Workspace</h2>
+  <p>Enter your question or idea.</p>
+  <textarea id="question" placeholder="Ask AETHER..."></textarea>
+  <button onclick="respond()">Submit</button>
+  <div id="output">Welcome to PROJECT AETHER.</div>
+ </section>
+
+ <section class="features">
+  <div class="feature"><h3>AI Assistant</h3><p>Conversational interface</p></div>
+  <div class="feature"><h3>Document Intelligence</h3><p>Document analysis workspace</p></div>
+  <div class="feature"><h3>Image Intelligence</h3><p>Visual input workspace</p></div>
+  <div class="feature"><h3>Task Planner</h3><p>Structured planning workspace</p></div>
+ </section>
+</main>
+
+<footer>PROJECT AETHER | Developed by KavyaSreeAI</footer>
+
+<script>
+function respond(){
+ const q=document.getElementById("question").value.trim();
+ const out=document.getElementById("output");
+ out.textContent=q
+ ? "AETHER interface received your input. AI backend is not connected yet."
+ : "Please enter a question.";
+}
+</script>
+</body>
+</html>
