@@ -4,361 +4,428 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AETHER | Universal Intelligence</title>
+<title>AETHER 4.0 | Universal AI Workspace</title>
 <style>
 :root {
   --bg:#eef5f4;
-  --panel:#ffffff;
+  --panel:#fff;
   --primary:#167d78;
   --dark:#173b40;
   --muted:#718589;
   --border:#dce8e6;
 }
-* {box-sizing:border-box}
-body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--bg);
-  color:var(--dark);
-}
-.app {display:flex;min-height:100vh}
-.sidebar {
-  width:245px;background:#173b40;color:white;
-  padding:25px 17px;flex-shrink:0;
-}
-.logo {font-size:25px;font-weight:bold;letter-spacing:3px}
-.tag {font-size:11px;color:#a9ceca;margin-top:6px}
-.nav {margin-top:40px}
-.nav button {
-  width:100%;padding:14px;margin-bottom:8px;
-  border:0;border-radius:9px;background:transparent;
-  color:#d8e9e7;text-align:left;cursor:pointer;font-size:14px;
-}
-.nav button:hover,.nav button.active {background:#28615f;color:white}
-.sidebar-footer {
-  margin-top:45px;font-size:12px;color:#a9ceca;line-height:1.8
-}
-.main {flex:1;min-width:0;padding:30px}
-.top {
-  display:flex;justify-content:space-between;
-  align-items:center;margin-bottom:25px;gap:12px;
-}
-.top h2 {margin:0;font-size:23px}
-.status {font-size:12px;color:#167d78}
-.page {display:none}
-.page.active {display:block}
-.hero {
-  background:linear-gradient(120deg,#d8efeb,#f8ffff);
-  padding:35px;border-radius:18px;margin-bottom:25px;
-}
-.hero h1 {font-size:34px;margin:0 0 12px}
-.hero p {color:#587174;line-height:1.7;max-width:650px}
-.cards {
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
-  gap:15px;
-}
-.card {
-  background:white;padding:22px;border:1px solid var(--border);
-  border-radius:13px;
-}
-.card h3 {margin-top:0}
-.card p {font-size:13px;color:var(--muted);line-height:1.6}
-.panel {
-  background:white;border:1px solid var(--border);
-  border-radius:15px;padding:22px;margin-bottom:18px;
-}
-.chatbox {
-  height:390px;overflow-y:auto;padding:12px;
-  background:#f7fbfa;border-radius:12px;margin-bottom:15px;
-}
-.msg {
-  max-width:85%;padding:12px 15px;margin:10px 0;
-  border-radius:12px;line-height:1.55;font-size:14px;
-  white-space:pre-wrap;overflow-wrap:anywhere;
-}
-.bot {background:#e2f1ee}
-.user {background:#d9e8f8;margin-left:auto}
-.inputrow {display:flex;gap:9px}
-input,textarea {
-  width:100%;padding:13px;border:1px solid var(--border);
-  border-radius:9px;font:inherit;outline:none;
-}
-input:focus,textarea:focus {border-color:var(--primary)}
-button.primary {
-  border:0;background:var(--primary);color:white;
-  padding:12px 19px;border-radius:9px;cursor:pointer;
-}
-button.secondary {
-  border:1px solid var(--border);background:white;
-  color:var(--dark);padding:10px 14px;border-radius:9px;cursor:pointer;
-}
-button:hover {opacity:.88}
-.task {
-  display:flex;justify-content:space-between;gap:10px;
-  padding:13px;border-bottom:1px solid var(--border);
-}
-.task.done span {text-decoration:line-through;color:#91a3a2}
-.small {font-size:12px;color:var(--muted)}
-footer {margin-top:30px;color:var(--muted);font-size:12px}
-@media(max-width:700px) {
-  .app {display:block}
-  .sidebar {width:100%;padding:17px}
-  .nav {display:flex;gap:5px;overflow-x:auto;margin-top:18px}
-  .nav button {white-space:nowrap;width:auto;padding:10px}
-  .sidebar-footer {display:none}
-  .main {padding:18px}
-  .hero h1 {font-size:27px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--dark)}
+.app{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#173b40;color:white;padding:25px 17px;flex-shrink:0}
+.logo{font-size:26px;font-weight:bold;letter-spacing:3px}
+.tag{font-size:11px;color:#a9ceca;margin-top:6px}
+.nav{margin-top:38px}
+.nav button{width:100%;padding:14px;margin-bottom:8px;border:0;border-radius:9px;background:transparent;color:#d8e9e7;text-align:left;cursor:pointer;font-size:14px}
+.nav button:hover,.nav button.active{background:#28615f;color:white}
+.sidefoot{margin-top:40px;color:#a9ceca;font-size:12px;line-height:1.8}
+.main{flex:1;min-width:0;padding:28px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;gap:10px}
+.top h2{margin:0;font-size:23px}
+.status{font-size:12px;color:var(--primary)}
+.page{display:none}
+.page.active{display:block}
+.hero{background:linear-gradient(120deg,#d8efeb,#f8ffff);padding:32px;border-radius:18px;margin-bottom:22px}
+.hero h1{font-size:34px;margin:0 0 12px}
+.hero p{color:#587174;line-height:1.7}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
+.card,.panel{background:white;border:1px solid var(--border);border-radius:14px;padding:21px}
+.card p,.muted{font-size:13px;color:var(--muted);line-height:1.6}
+.panel{margin-bottom:18px}
+button.primary{background:var(--primary);color:white;border:0;padding:12px 18px;border-radius:9px;cursor:pointer}
+button.secondary{background:white;color:var(--dark);border:1px solid var(--border);padding:10px 14px;border-radius:9px;cursor:pointer}
+button:hover{opacity:.85}
+input,textarea,select{width:100%;padding:13px;border:1px solid var(--border);border-radius:9px;font:inherit;outline:none}
+input:focus,textarea:focus{border-color:var(--primary)}
+.inputrow{display:flex;gap:9px}
+.chatbox{height:380px;overflow-y:auto;background:#f7fbfa;border-radius:12px;padding:12px;margin-bottom:14px}
+.msg{max-width:90%;padding:12px 15px;margin:10px 0;border-radius:12px;line-height:1.55;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.bot{background:#e2f1ee}
+.user{background:#d9e8f8;margin-left:auto}
+.codebox{background:#172d32;color:#e1f5ee;padding:17px;border-radius:10px;white-space:pre-wrap;overflow-x:auto;font-family:Consolas,monospace;font-size:13px;line-height:1.6;margin:12px 0}
+.task{display:flex;justify-content:space-between;gap:10px;padding:13px;border-bottom:1px solid var(--border)}
+.task.done span{text-decoration:line-through;color:#91a3a2}
+.small{font-size:12px;color:var(--muted)}
+footer{margin-top:30px;color:var(--muted);font-size:12px}
+@media(max-width:700px){
+ .app{display:block}.sidebar{width:100%;padding:17px}
+ .nav{display:flex;gap:5px;overflow-x:auto;margin-top:18px}
+ .nav button{white-space:nowrap;width:auto;padding:10px}
+ .sidefoot{display:none}.main{padding:17px}.hero h1{font-size:27px}
 }
 </style>
 </head>
 <body>
 <div class="app">
-
 <aside class="sidebar">
   <div class="logo">AETHER</div>
-  <div class="tag">UNIVERSAL INTELLIGENCE PROTOTYPE</div>
-
+  <div class="tag">UNIVERSAL INTELLIGENCE WORKSPACE</div>
   <div class="nav">
     <button class="active" onclick="showPage('home',this)">Home</button>
     <button onclick="showPage('assistant',this)">AI Assistant</button>
+    <button onclick="showPage('generator',this)">Code Generator</button>
     <button onclick="showPage('documents',this)">Documents</button>
     <button onclick="showPage('planner',this)">Task Planner</button>
     <button onclick="showPage('about',this)">About</button>
   </div>
-
-  <div class="sidebar-footer">
-    AETHER Prototype 3.0<br>
-    GitHub Pages Edition<br>
-    Local browser storage
-  </div>
+  <div class="sidefoot">AETHER 4.0<br>Experimental AI Prototype<br>GitHub Pages Edition</div>
 </aside>
 
 <main class="main">
-  <div class="top">
-    <h2 id="pageTitle">Overview</h2>
-    <span class="status">● SYSTEM ONLINE</span>
+<div class="top">
+  <h2 id="pageTitle">Overview</h2>
+  <span class="status">● SYSTEM ONLINE</span>
+</div>
+
+<section id="home" class="page active">
+  <div class="hero">
+    <h1>Welcome to AETHER</h1>
+    <p>Your experimental workspace for coding, learning, document exploration and task planning.</p>
+    <button class="primary" onclick="showPage('assistant',document.querySelectorAll('.nav button')[1])">Start Conversation</button>
   </div>
+  <div class="cards">
+    <div class="card"><h3>AI Assistant</h3><p>Interact with the AETHER local assistant.</p></div>
+    <div class="card"><h3>Code Generator</h3><p>Generate built-in Python programming examples.</p></div>
+    <div class="card"><h3>Documents</h3><p>Read text-based documents in your browser.</p></div>
+    <div class="card"><h3>Task Planner</h3><p>Create and manage your tasks.</p></div>
+  </div>
+</section>
 
-  <section id="home" class="page active">
-    <div class="hero">
-      <h1>Welcome to AETHER</h1>
-      <p>A universal AI workspace prototype designed to bring conversations, document exploration and task planning into one interface.</p>
-      <button class="primary" onclick="showPage('assistant',document.querySelectorAll('.nav button')[1])">Open AI Assistant</button>
+<section id="assistant" class="page">
+  <div class="panel">
+    <div class="inputrow" style="justify-content:space-between;align-items:center">
+      <h3>AETHER Assistant</h3>
+      <button class="secondary" onclick="clearChat()">Clear chat</button>
     </div>
-
-    <div class="cards">
-      <div class="card">
-        <h3>AI Assistant</h3>
-        <p>Interact with the local prototype assistant.</p>
-      </div>
-      <div class="card">
-        <h3>Document Explorer</h3>
-        <p>Read supported text documents in your browser.</p>
-      </div>
-      <div class="card">
-        <h3>Task Planner</h3>
-        <p>Create and manage your tasks locally.</p>
-      </div>
-      <div class="card">
-        <h3>Conversation Memory</h3>
-        <p>Restore saved conversations after refreshing the page.</p>
-      </div>
+    <div id="chat" class="chatbox"></div>
+    <div class="inputrow">
+      <input id="question" placeholder="Ask AETHER anything..." onkeydown="if(event.key==='Enter')sendMessage()">
+      <button class="primary" onclick="sendMessage()">Send</button>
     </div>
-  </section>
+    <p class="small">Local prototype. See About for current limitations.</p>
+  </div>
+</section>
 
-  <section id="assistant" class="page">
-    <div class="panel">
-      <div style="display:flex;justify-content:space-between;gap:10px;align-items:center">
-        <h3> AETHER Assistant</h3>
-        <button class="secondary" onclick="clearChat()">Clear chat</button>
-      </div>
-      <div id="chat" class="chatbox"></div>
-      <div class="inputrow">
-        <input id="question" placeholder="Ask AETHER something..." onkeydown="if(event.key==='Enter')sendMessage()">
-        <button class="primary" onclick="sendMessage()">Send</button>
-      </div>
-      <p class="small">Prototype responses are generated locally. No live AI model is connected.</p>
+<section id="generator" class="page">
+  <div class="panel">
+    <h3>Python Code Generator</h3>
+    <p class="muted">Choose a program or type a supported request.</p>
+    <select id="program">
+      <option value="">Choose a Python program</option>
+      <option value="calculator">Calculator</option>
+      <option value="prime">Prime number checker</option>
+      <option value="factorial">Factorial</option>
+      <option value="fibonacci">Fibonacci series</option>
+      <option value="evenodd">Even or odd</option>
+      <option value="palindrome">Palindrome checker</option>
+      <option value="table">Multiplication table</option>
+      <option value="reverse">Reverse a string</option>
+      <option value="largest">Find largest number</option>
+      <option value="vowels">Count vowels</option>
+    </select>
+    <br><br>
+    <button class="primary" onclick="generateSelected()">Generate Code</button>
+    <div id="generated"></div>
+    <hr style="border:0;border-top:1px solid #dce8e6;margin:22px 0">
+    <h3>Describe your program</h3>
+    <input id="customProgram" placeholder="Example: Python code for calculator">
+    <br><br>
+    <button class="primary" onclick="generateFromText()">Generate</button>
+  </div>
+</section>
+
+<section id="documents" class="page">
+  <div class="panel">
+    <h3>Document Explorer</h3>
+    <p class="muted">Upload a TXT, MD or CSV file.</p>
+    <input type="file" id="fileInput" accept=".txt,.md,.csv">
+    <pre id="fileOutput" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+  </div>
+</section>
+
+<section id="planner" class="page">
+  <div class="panel">
+    <h3>Task Planner</h3>
+    <div class="inputrow">
+      <input id="taskInput" placeholder="Enter your task">
+      <button class="primary" onclick="addTask()">Add</button>
     </div>
-  </section>
+    <div id="taskList"></div>
+  </div>
+</section>
 
-  <section id="documents" class="page">
-    <div class="panel">
-      <h3>Document Explorer</h3>
-      <p class="small">Select a TXT, Markdown or CSV file to read its text locally.</p>
-      <input type="file" id="fileInput" accept=".txt,.md,.csv">
-      <div id="fileOutput" style="margin-top:18px;white-space:pre-wrap;overflow-wrap:anywhere"></div>
-    </div>
-  </section>
-
-  <section id="planner" class="page">
-    <div class="panel">
-      <h3>Task Planner</h3>
-      <div class="inputrow">
-        <input id="taskInput" placeholder="Enter a new task...">
-        <button class="primary" onclick="addTask()">Add</button>
-      </div>
-      <div id="taskList" style="margin-top:18px"></div>
-    </div>
-  </section>
-
-  <section id="about" class="page">
-    <div class="panel">
-      <h3>About AETHER</h3>
-      <p>AETHER is an experimental universal intelligence interface prototype.</p>
-      <p>Current features include local conversation storage, basic rule-based responses, document reading and task planning.</p>
-      <p><b>Current limitation:</b> A live AI model and server-side backend are not connected. GitHub Pages hosts this static application.</p>
-      <p class="small">Version 3.0 | Experimental Prototype</p>
-    </div>
-  </section>
-
-  <footer>AETHER · Experimental AI Workspace · 2026</footer>
+<section id="about" class="page">
+  <div class="panel">
+    <h3>About AETHER</h3>
+    <p>AETHER is an experimental AI workspace prototype.</p>
+    <p>Current capabilities include predefined assistant responses, selected Python code templates, local chat history, text document reading and task management.</p>
+    <p><b>Technical limitation:</b> A live AI model is not connected. The code generator uses predefined templates and cannot generate arbitrary new programs. GitHub Pages hosts the static frontend, not a Python inference backend.</p>
+    <p class="small">Version 4.0 | Experimental Prototype</p>
+  </div>
+</section>
+<footer>AETHER · Universal Intelligence Workspace · 2026</footer>
 </main>
 </div>
 
 <script>
-const chat = document.getElementById("chat");
-const HISTORY_KEY = "aether_v3_history";
-const TASK_KEY = "aether_v3_tasks";
+const HISTORY_KEY="aether_v4_history";
+const TASK_KEY="aether_v4_tasks";
+const chat=document.getElementById("chat");
 
-function showPage(id,button) {
+function showPage(id,button){
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
   document.getElementById(id).classList.add("active");
   document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
-  if(button) button.classList.add("active");
-  const titles = {
-    home:"Overview",assistant:"AI Assistant",
-    documents:"Documents",planner:"Task Planner",about:"About AETHER"
-  };
-  document.getElementById("pageTitle").textContent=titles[id];
+  if(button)button.classList.add("active");
+  const names={home:"Overview",assistant:"AI Assistant",generator:"Code Generator",documents:"Documents",planner:"Task Planner",about:"About AETHER"};
+  document.getElementById("pageTitle").textContent=names[id];
 }
 
-function saveChat() {
-  localStorage.setItem(HISTORY_KEY,chat.innerHTML);
-}
-
-function addMessage(text,type) {
+function addMessage(text,type){
   const div=document.createElement("div");
   div.className="msg "+type;
   div.textContent=text;
   chat.appendChild(div);
   chat.scrollTop=chat.scrollHeight;
-  saveChat();
+  localStorage.setItem(HISTORY_KEY,chat.innerHTML);
 }
 
-function loadChat() {
+function loadChat(){
   const saved=localStorage.getItem(HISTORY_KEY);
-  if(saved) chat.innerHTML=saved;
-  else addMessage("Hello! I am AETHER, your experimental AI workspace assistant. How can I help you?","bot");
-  chat.scrollTop=chat.scrollHeight;
+  if(saved)chat.innerHTML=saved;
+  else addMessage("Hello! I am AETHER. I can help with selected topics and Python code templates. What would you like to build?","bot");
 }
-
-function clearChat() {
+function clearChat(){
   localStorage.removeItem(HISTORY_KEY);
   chat.innerHTML="";
-  addMessage("Conversation cleared. How can I help you?","bot");
+  addMessage("Chat cleared. What shall we explore?","bot");
 }
 
-function getResponse(q) {
-  const s=q.toLowerCase();
+function getCode(type){
+const codes={
+calculator:`# Python Calculator
+a = float(input("Enter first number: "))
+op = input("Enter operator (+, -, *, /): ")
+b = float(input("Enter second number: "))
 
-  if(/^(hi|hello|hey)\b/.test(s))
-    return "Hello! Welcome to AETHER. What would you like to explore today?";
+if op == "+":
+    print("Result:", a + b)
+elif op == "-":
+    print("Result:", a - b)
+elif op == "*":
+    print("Result:", a * b)
+elif op == "/":
+    print("Result:", a / b if b != 0 else "Cannot divide by zero")
+else:
+    print("Invalid operator")`,
+prime:`# Prime Number Checker
+n = int(input("Enter a number: "))
 
-  if(s.includes("who are you") || s.includes("about yourself"))
-    return "I am AETHER, an experimental AI workspace prototype. I currently use local rule-based responses, not a connected AI model.";
+if n < 2:
+    print("Not prime")
+else:
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0:
+            print("Not prime")
+            break
+    else:
+        print("Prime number")`,
+factorial:`# Factorial Program
+n = int(input("Enter a number: "))
+result = 1
 
-  if(s.includes("artificial intelligence") || s.includes("what is ai"))
-    return "Artificial Intelligence is a field of computer science that builds systems capable of performing tasks such as understanding language, recognizing patterns and solving problems.";
+for i in range(1, n + 1):
+    result *= i
 
-  if(s.includes("python"))
-    return "A practical Python learning path:\n1. Variables and data types\n2. Conditions and loops\n3. Functions\n4. Lists and dictionaries\n5. File handling\n6. APIs and projects\n7. Machine learning basics.";
+print("Factorial:", result)`,
+fibonacci:`# Fibonacci Series
+n = int(input("How many terms? "))
+a, b = 0, 1
 
-  if(s.includes("machine learning"))
-    return "Machine Learning enables computers to learn patterns from data. Start with Python, NumPy, Pandas, scikit-learn, model training and evaluation.";
+for i in range(n):
+    print(a, end=" ")
+    a, b = b, a + b`,
+evenodd:`# Even or Odd
+n = int(input("Enter a number: "))
 
-  if(s.includes("project") || s.includes("idea"))
-    return "AETHER project ideas:\n1. AI document assistant\n2. Smart study planner\n3. Business data analyzer\n4. Customer support assistant\n5. Knowledge management system.\nChoose one to explore.";
+if n % 2 == 0:
+    print("Even number")
+else:
+    print("Odd number")`,
+palindrome:`# Palindrome Checker
+text = input("Enter text: ")
+clean = text.lower().replace(" ", "")
 
-  if(s.includes("plan") || s.includes("study"))
-    return "Let's create a practical plan:\n1. Define your goal.\n2. Divide it into small tasks.\n3. Prioritize important work.\n4. Track progress in Task Planner.\n5. Review your results.";
+if clean == clean[::-1]:
+    print("Palindrome")
+else:
+    print("Not a palindrome")`,
+table:`# Multiplication Table
+n = int(input("Enter a number: "))
 
-  if(s.includes("business") || s.includes("company"))
-    return "A business AI system can support customer questions, document processing, report preparation and data analysis. Each feature needs appropriate data and testing.";
+for i in range(1, 11):
+    print(n, "x", i, "=", n * i)`,
+reverse:`# Reverse a String
+text = input("Enter text: ")
+print("Reversed:", text[::-1])`,
+largest:`# Find Largest Number
+numbers = [12, 45, 7, 89, 23]
+print("Largest number:", max(numbers))`,
+vowels:`# Count Vowels
+text = input("Enter text: ").lower()
+count = 0
 
-  if(s.includes("help"))
-    return "I can demonstrate basic AI concepts, Python learning guidance, project ideas and task planning. You can also explore the Documents and Planner sections.";
+for ch in text:
+    if ch in "aeiou":
+        count += 1
 
-  return "I received your message: \""+q+"\".\n\nI am currently a local prototype with predefined responses. A connected AI model is required to answer arbitrary questions intelligently.";
+print("Vowel count:", count)`
+};
+return codes[type]||null;
 }
 
-function sendMessage() {
-  const input=document.getElementById("question");
-  const q=input.value.trim();
-  if(!q) return;
-  addMessage(q,"user");
-  input.value="";
-  setTimeout(()=>addMessage(getResponse(q),"bot"),250);
+function showCode(code,title){
+const output=document.getElementById("generated");
+output.innerHTML="";
+const heading=document.createElement("h3");
+heading.textContent=title;
+const pre=document.createElement("pre");
+pre.className="codebox";
+pre.textContent=code;
+const copy=document.createElement("button");
+copy.className="primary";
+copy.textContent="Copy Code";
+copy.onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText(code);
+    copy.textContent="Copied!";
+  }catch(e){copy.textContent="Copy unavailable";}
+};
+output.append(heading,pre,copy);
 }
 
-function addTask() {
-  const input=document.getElementById("taskInput");
-  const value=input.value.trim();
-  if(!value) return;
-  const tasks=JSON.parse(localStorage.getItem(TASK_KEY)||"[]");
-  tasks.push({text:value,done:false});
-  localStorage.setItem(TASK_KEY,JSON.stringify(tasks));
-  input.value="";
-  renderTasks();
+function generateSelected(){
+const type=document.getElementById("program").value;
+if(!type){alert("Please choose a program.");return;}
+showCode(getCode(type),type.toUpperCase()+" PROGRAM");
 }
 
-function toggleTask(index) {
-  const tasks=JSON.parse(localStorage.getItem(TASK_KEY)||"[]");
-  tasks[index].done=!tasks[index].done;
-  localStorage.setItem(TASK_KEY,JSON.stringify(tasks));
-  renderTasks();
+function detectProgram(text){
+const s=text.toLowerCase();
+if(s.includes("calculator"))return "calculator";
+if(s.includes("prime"))return "prime";
+if(s.includes("factorial"))return "factorial";
+if(s.includes("fibonacci"))return "fibonacci";
+if(s.includes("even")||s.includes("odd"))return "evenodd";
+if(s.includes("palindrome"))return "palindrome";
+if(s.includes("multiplication table")||s.includes("table"))return "table";
+if(s.includes("reverse"))return "reverse";
+if(s.includes("largest"))return "largest";
+if(s.includes("vowel"))return "vowels";
+return null;
 }
 
-function deleteTask(index) {
-  const tasks=JSON.parse(localStorage.getItem(TASK_KEY)||"[]");
-  tasks.splice(index,1);
-  localStorage.setItem(TASK_KEY,JSON.stringify(tasks));
-  renderTasks();
+function generateFromText(){
+const text=document.getElementById("customProgram").value.trim();
+if(!text){alert("Describe the program first.");return;}
+const type=detectProgram(text);
+if(!type){
+showCode("# No matching built-in template found.\n# Try: calculator, prime, factorial, fibonacci,\n# even or odd, palindrome, table, reverse, largest, vowels.","PROGRAM NOT FOUND");
+return;
+}
+showCode(getCode(type),type.toUpperCase()+" PROGRAM");
 }
 
-function renderTasks() {
-  const tasks=JSON.parse(localStorage.getItem(TASK_KEY)||"[]");
-  const list=document.getElementById("taskList");
-  list.innerHTML="";
-  tasks.forEach((task,index)=>{
-    const row=document.createElement("div");
-    row.className="task"+(task.done?" done":"");
-    const span=document.createElement("span");
-    span.textContent=task.text;
-    const actions=document.createElement("div");
-    const check=document.createElement("button");
-    check.className="secondary";
-    check.textContent=task.done?"Undo":"Done";
-    check.onclick=()=>toggleTask(index);
-    const del=document.createElement("button");
-    del.className="secondary";
-    del.textContent="Delete";
-    del.style.marginLeft="5px";
-    del.onclick=()=>deleteTask(index);
-    actions.append(check,del);
-    row.append(span,actions);
-    list.appendChild(row);
-  });
+function getResponse(q){
+const s=q.toLowerCase();
+const program=detectProgram(s);
+if(program && (s.includes("code")||s.includes("python")||s.includes("program")||s.includes("generate"))){
+return "I found a matching Python program: "+program+". Open the Code Generator section to view and copy the complete code.";
+}
+if(/\b(hello|hi|hey)\b/.test(s))return "Hello! Welcome to AETHER. What would you like to create?";
+if(s.includes("who are you"))return "I am AETHER, an experimental AI workspace prototype with local tools and predefined responses.";
+if(s.includes("what is ai")||s.includes("artificial intelligence"))return "Artificial Intelligence is a field of computer science that develops systems capable of tasks such as language understanding, pattern recognition and problem solving.";
+if(s.includes("python"))return "Python is a programming language used in automation, data science, web development and AI. Open Code Generator to explore sample programs.";
+if(s.includes("machine learning"))return "Machine Learning uses data to train models that identify patterns and make predictions. Learn Python, NumPy, Pandas and scikit-learn to get started.";
+if(s.includes("project"))return "Some project ideas: AI document assistant, smart study planner, business analytics dashboard and Python automation tool.";
+if(s.includes("help"))return "I can provide selected explanations, guide you to Python templates, read text files and manage tasks. Try the Code Generator section.";
+return "I received your question. My current responses are limited to predefined topics. A connected AI model is required to answer arbitrary questions intelligently.";
 }
 
-document.getElementById("fileInput").addEventListener("change",event=>{
-  const file=event.target.files[0];
-  if(!file) return;
-  const reader=new FileReader();
-  reader.onload=()=>{
-    const output=document.getElementById("fileOutput");
-    output.textContent=file.name+"\n\n"+reader.result;
-  };
-  reader.readAsText(file);
+function sendMessage(){
+const input=document.getElementById("question");
+const q=input.value.trim();
+if(!q)return;
+addMessage(q,"user");
+input.value="";
+const codeType=detectProgram(q);
+if(codeType && (q.toLowerCase().includes("code")||q.toLowerCase().includes("python")||q.toLowerCase().includes("program")||q.toLowerCase().includes("generate"))){
+setTimeout(()=>{
+addMessage("I can provide a built-in Python template for "+codeType+". Open Code Generator to view and copy it.","bot");
+},200);
+}else{
+setTimeout(()=>addMessage(getResponse(q),"bot"),200);
+}
+}
+
+function addTask(){
+const input=document.getElementById("taskInput");
+const text=input.value.trim();
+if(!text)return;
+const tasks=JSON.parse(localStorage.getItem(TASK_KEY)||"[]");
+tasks.push({text,done:false});
+localStorage.setItem(TASK_KEY,JSON.stringify(tasks));
+input.value="";
+renderTasks();
+}
+function toggleTask(i){
+const tasks=JSON.parse(localStorage.getItem(TASK_KEY)||"[]");
+tasks[i].done=!tasks[i].done;
+localStorage.setItem(TASK_KEY,JSON.stringify(tasks));
+renderTasks();
+}
+function deleteTask(i){
+const tasks=JSON.parse(localStorage.getItem(TASK_KEY)||"[]");
+tasks.splice(i,1);
+localStorage.setItem(TASK_KEY,JSON.stringify(tasks));
+renderTasks();
+}
+function renderTasks(){
+const tasks=JSON.parse(localStorage.getItem(TASK_KEY)||"[]");
+const list=document.getElementById("taskList");
+list.innerHTML="";
+tasks.forEach((task,i)=>{
+const row=document.createElement("div");
+row.className="task"+(task.done?" done":"");
+const span=document.createElement("span");
+span.textContent=task.text;
+const actions=document.createElement("div");
+const done=document.createElement("button");
+done.className="secondary";
+done.textContent=task.done?"Undo":"Done";
+done.onclick=()=>toggleTask(i);
+const del=document.createElement("button");
+del.className="secondary";
+del.textContent="Delete";
+del.style.marginLeft="5px";
+del.onclick=()=>deleteTask(i);
+actions.append(done,del);
+row.append(span,actions);
+list.append(row);
+});
+}
+
+document.getElementById("fileInput").addEventListener("change",e=>{
+const file=e.target.files[0];
+if(!file)return;
+const reader=new FileReader();
+reader.onload=()=>document.getElementById("fileOutput").textContent=file.name+"\n\n"+reader.result;
+reader.readAsText(file);
 });
 
 loadChat();
