@@ -1,0 +1,14 @@
+gradio
+transformers
+torch
+sentence-transformers
+pypdf
+pymupdf
+pillow
+pytesseract
+networkx
+matplotlib
+fastapi
+uvicorn
+python-multipart
+bcrypt
