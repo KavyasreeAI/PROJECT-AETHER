@@ -4,190 +4,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PROJECT AETHER | Universal Intelligence</title>
+<title>PROJECT AETHER</title>
 <style>
-:root {
-  --primary:#168f87;
-  --dark:#183b42;
-  --muted:#71868a;
-  --bg:#eef7f6;
-  --white:#fff;
-  --border:#dceae8;
-}
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:var(--bg);
- color:var(--dark);
-}
-header{
- height:68px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- padding:0 5%;
- background:white;
- border-bottom:1px solid var(--border);
-}
-.logo{font-size:21px;font-weight:800}
-.logo span{color:var(--primary)}
-.status{font-size:12px;color:var(--primary)}
-.layout{
- display:grid;
- grid-template-columns:230px 1fr;
- min-height:calc(100vh - 68px);
-}
-aside{
- background:#fff;
- border-right:1px solid var(--border);
- padding:25px 16px;
-}
-.nav-title{
- font-size:11px;
- color:var(--muted);
- margin:18px 10px 10px;
- text-transform:uppercase;
-}
-.nav{
- display:block;
- width:100%;
- border:0;
- background:transparent;
- color:var(--dark);
- text-align:left;
- padding:13px;
- border-radius:9px;
- cursor:pointer;
- margin:4px 0;
-}
-.nav:hover,.nav.active{
- background:#e6f5f2;
- color:var(--primary);
-}
+body{margin:0;font-family:Arial,sans-serif;background:#eef7f6;color:#183b42}
+header{background:white;padding:20px 6%;display:flex;justify-content:space-between;border-bottom:1px solid #dceae8}
+.logo{font-size:22px;font-weight:bold}
+.logo span{color:#168f87}
+.layout{display:grid;grid-template-columns:220px 1fr;min-height:90vh}
+aside{background:white;padding:25px 15px;border-right:1px solid #dceae8}
+.nav{display:block;width:100%;padding:13px;margin:5px 0;text-align:left;border:0;border-radius:8px;background:white;color:#183b42;cursor:pointer}
+.nav:hover,.nav.active{background:#e2f3f0;color:#168f87}
 main{padding:35px;max-width:1100px;width:100%;margin:auto}
-.welcome h1{font-size:34px;margin-bottom:8px}
-.welcome p{color:var(--muted);line-height:1.6}
-.badge{
- display:inline-block;
- padding:7px 12px;
- background:#e0f3ef;
- color:#168f87;
- border-radius:20px;
- font-size:12px;
-}
-.workspace{
- background:white;
- border:1px solid var(--border);
- border-radius:16px;
- padding:22px;
- margin-top:25px;
-}
-#chat{
- height:340px;
- overflow-y:auto;
- padding:12px 2px;
-}
-.message{
- padding:13px 16px;
- margin:12px 0;
- border-radius:12px;
- line-height:1.6;
- white-space:pre-wrap;
- max-width:90%;
-}
-.user{
- background:#e4f3f1;
- margin-left:auto;
-}
-.bot{
- background:#f3f7f7;
- margin-right:auto;
-}
+h1{font-size:34px}
+.muted{color:#71868a;line-height:1.6}
+.panel{background:white;padding:24px;border:1px solid #dceae8;border-radius:15px;margin-top:25px}
+#chat{height:330px;overflow:auto;padding:10px}
+.message{padding:13px 16px;margin:12px 0;border-radius:12px;white-space:pre-wrap;line-height:1.6;max-width:90%}
+.user{background:#e2f3f0;margin-left:auto}
+.bot{background:#f1f6f5}
 .input-area{display:flex;gap:10px}
-textarea{
- flex:1;
- min-width:0;
- min-height:55px;
- resize:vertical;
- padding:15px;
- border:1px solid var(--border);
- border-radius:10px;
- font-size:15px;
- font-family:inherit;
-}
+textarea{flex:1;min-width:0;min-height:60px;padding:15px;border:1px solid #cbdedb;border-radius:10px;font:15px Arial}
 button{font-family:inherit}
-.send{
- border:0;
- background:var(--primary);
- color:white;
- border-radius:10px;
- padding:0 23px;
- cursor:pointer;
- font-weight:bold;
-}
-.send:hover{background:#10766f}
-.features{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
- gap:14px;
- margin-top:24px;
-}
-.feature{
- background:white;
- border:1px solid var(--border);
- padding:19px;
- border-radius:12px;
-}
-.feature h3{margin-top:0;font-size:16px}
-.feature p{font-size:13px;color:var(--muted);line-height:1.5}
-.quick{
- display:flex;
- flex-wrap:wrap;
- gap:9px;
- margin-top:15px;
-}
-.quick button{
- border:1px solid var(--border);
- background:white;
- padding:9px 13px;
- border-radius:20px;
- cursor:pointer;
- color:var(--dark);
-}
-.quick button:hover{border-color:var(--primary)}
+.send{background:#168f87;color:white;border:0;padding:15px 22px;border-radius:9px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin-top:22px}
+.card{background:white;padding:20px;border:1px solid #dceae8;border-radius:12px}
+.card p{font-size:13px;color:#71868a}
 .page{display:none}
 .page.active{display:block}
-.panel{
- background:white;
- padding:22px;
- border:1px solid var(--border);
- border-radius:14px;
- margin-top:20px;
-}
-.panel h2{margin-top:0}
-.small{font-size:13px;color:var(--muted)}
-footer{
- margin-top:35px;
- text-align:center;
- color:var(--muted);
- font-size:12px;
-}
-@media(max-width:700px){
- .layout{grid-template-columns:1fr}
- aside{
-  border-right:0;
-  border-bottom:1px solid var(--border);
-  padding:10px;
-  display:flex;
-  overflow-x:auto;
- }
- .nav-title{display:none}
- .nav{white-space:nowrap;width:auto}
- main{padding:20px}
- .welcome h1{font-size:27px}
- .input-area{flex-direction:column}
- .send{padding:14px}
+footer{text-align:center;padding:25px;color:#71868a;font-size:12px}
+@media(max-width:650px){
+.layout{grid-template-columns:1fr}
+aside{display:flex;overflow:auto;padding:8px}
+.nav{white-space:nowrap;width:auto}
+main{padding:18px}
+.input-area{flex-direction:column}
 }
 </style>
 </head>
@@ -195,88 +46,71 @@ footer{
 
 <header>
  <div class="logo">PROJECT <span>AETHER</span></div>
- <div class="status">● LOCAL PROTOTYPE ACTIVE</div>
+ <div style="color:#168f87;font-size:12px">PROTOTYPE 2.0</div>
 </header>
 
 <div class="layout">
-
 <aside>
- <div class="nav-title">Workspace</div>
- <button class="nav active" onclick="showPage('home',this)">⌂ Home</button>
- <button class="nav" onclick="showPage('chatpage',this)">✧ AI Assistant</button>
- <button class="nav" onclick="showPage('documents',this)">▤ Documents</button>
- <button class="nav" onclick="showPage('planner',this)">◷ Task Planner</button>
- <div class="nav-title">System</div>
- <button class="nav" onclick="showPage('about',this)">ⓘ About AETHER</button>
+ <button class="nav active" onclick="page('home',this)">Home</button>
+ <button class="nav" onclick="page('assistant',this)">AI Assistant</button>
+ <button class="nav" onclick="page('documents',this)">Documents</button>
+ <button class="nav" onclick="page('planner',this)">Task Planner</button>
+ <button class="nav" onclick="page('about',this)">About</button>
 </aside>
 
 <main>
-
 <section id="home" class="page active">
- <div class="welcome">
-  <span class="badge">UNIVERSAL INTELLIGENCE PLATFORM</span>
-  <h1>Welcome to AETHER.</h1>
-  <p>A unified workspace for thinking, learning, planning and exploring ideas.</p>
- </div>
+ <h1>Welcome to AETHER.</h1>
+ <p class="muted">A unified workspace for learning, thinking, planning and exploring ideas.</p>
 
- <div class="workspace">
+ <div class="panel">
   <h2>Ask AETHER</h2>
   <div id="chat">
-   <div class="message bot">Hello! I am AETHER's local prototype. What would you like to explore today?</div>
+   <div class="message bot">Hello! Welcome to PROJECT AETHER. Enter your question or idea.</div>
   </div>
   <div class="input-area">
    <textarea id="question" placeholder="Enter a question or idea..."></textarea>
-   <button class="send" onclick="sendMessage()">Send ↗</button>
-  </div>
-  <div class="quick">
-   <button onclick="ask('Explain artificial intelligence simply')">Learn AI</button>
-   <button onclick="ask('Help me plan my project')">Plan a project</button>
-   <button onclick="ask('Give me Python learning steps')">Learn Python</button>
+   <button class="send" onclick="send()">Send</button>
   </div>
  </div>
 
- <div class="features">
-  <div class="feature"><h3>✧ AI Assistant</h3><p>Ask questions and explore ideas.</p></div>
-  <div class="feature"><h3>▤ Documents</h3><p>Document workspace placeholder.</p></div>
-  <div class="feature"><h3>◷ Task Planner</h3><p>Organize your work and goals.</p></div>
-  <div class="feature"><h3>◎ Knowledge</h3><p>Explore information and concepts.</p></div>
+ <div class="cards">
+  <div class="card"><h3>AI Assistant</h3><p>Explore questions and ideas.</p></div>
+  <div class="card"><h3>Documents</h3><p>Open text documents.</p></div>
+  <div class="card"><h3>Task Planner</h3><p>Organize your tasks.</p></div>
+  <div class="card"><h3>Knowledge</h3><p>Learn new concepts.</p></div>
  </div>
 </section>
 
-<section id="chatpage" class="page">
+<section id="assistant" class="page">
  <h1>AI Assistant</h1>
- <p class="small">Local prototype conversation workspace.</p>
- <div class="workspace">
-  <div id="chat2">
-   <div class="message bot">Welcome to the AETHER assistant.</div>
-  </div>
+ <p class="muted">AETHER conversation workspace.</p>
+ <div class="panel">
+  <div id="chat2"></div>
   <div class="input-area">
    <textarea id="question2" placeholder="Ask AETHER..."></textarea>
-   <button class="send" onclick="sendMessage2()">Send ↗</button>
+   <button class="send" onclick="send2()">Send</button>
   </div>
  </div>
 </section>
 
 <section id="documents" class="page">
- <h1>Document Intelligence</h1>
+ <h1>Document Workspace</h1>
  <div class="panel">
-  <h2>Document Workspace</h2>
-  <p>Select a text file to view its contents in this browser.</p>
-  <input type="file" id="fileInput" accept=".txt,.md,.csv">
-  <pre id="fileOutput" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
-  <p class="small">This demo currently supports text-based files only. No AI document analysis is connected.</p>
+  <p>Select a text file to read it in your browser.</p>
+  <input type="file" id="file" accept=".txt,.md,.csv">
+  <pre id="content" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
  </div>
 </section>
 
 <section id="planner" class="page">
  <h1>Task Planner</h1>
  <div class="panel">
-  <h2>My Tasks</h2>
   <div class="input-area">
-   <textarea id="taskInput" placeholder="Enter a task..."></textarea>
-   <button class="send" onclick="addTask()">Add</button>
+   <textarea id="task" placeholder="Enter your task..."></textarea>
+   <button class="send" onclick="addTask()">Add Task</button>
   </div>
-  <ul id="taskList"></ul>
+  <ul id="tasks"></ul>
  </div>
 </section>
 
@@ -284,97 +118,87 @@ footer{
  <h1>About PROJECT AETHER</h1>
  <div class="panel">
   <h2>Universal Intelligence</h2>
-  <p>AETHER is an experimental AI platform concept designed to bring multiple intelligent capabilities into one workspace.</p>
-  <p><b>Current version:</b> Prototype 2.0</p>
-  <p><b>Interface:</b> HTML, CSS and JavaScript</p>
-  <p><b>Execution:</b> Browser-based local prototype</p>
-  <p><b>AI model:</b> Not connected yet</p>
-  <p class="small">This prototype does not currently provide model-powered answers or cloud AI processing.</p>
+  <p>AETHER is an experimental platform concept bringing multiple capabilities into one workspace.</p>
+  <p>Version: Prototype 2.0</p>
+  <p>Frontend: HTML, CSS, JavaScript</p>
+  <p>AI Model: Not connected yet</p>
  </div>
 </section>
 
-<footer>PROJECT AETHER · Universal Intelligence · Prototype 2.0</footer>
+<footer>PROJECT AETHER | Universal Intelligence</footer>
 </main>
 </div>
 
 <script>
-function showPage(id,button){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+function page(id,btn){
+ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
  document.getElementById(id).classList.add('active');
- document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
- button.classList.add('active');
+ document.querySelectorAll('.nav').forEach(x=>x.classList.remove('active'));
+ btn.classList.add('active');
 }
 
-function localResponse(q){
- const s=q.toLowerCase();
+function response(q){
+ let s=q.toLowerCase();
 
- if(s.includes('hello')||s.includes('hi')){
-  return "Hello! Welcome to PROJECT AETHER. What would you like to work on?";
- }
- if(s.includes('artificial intelligence')||s.includes('what is ai')){
-  return "Artificial Intelligence (AI) is a field of computing that builds systems able to perform tasks such as language processing, pattern recognition and prediction.";
- }
- if(s.includes('python')){
-  return "A practical Python learning path:\n1. Variables and data types\n2. Conditions and loops\n3. Functions\n4. Lists and dictionaries\n5. File handling\n6. APIs and AI libraries\n7. Build real projects.";
- }
- if(s.includes('project')||s.includes('plan')){
-  return "Project planning framework:\n1. Define the problem.\n2. Identify users.\n3. List core features.\n4. Design the architecture.\n5. Build a small prototype.\n6. Test with users.\n7. Improve based on feedback.";
- }
- if(s.includes('student')||s.includes('study')){
-  return "A useful study approach:\n1. Choose one learning goal.\n2. Break it into small topics.\n3. Practice with examples.\n4. Build a mini project.\n5. Review what you learned.";
- }
- if(s.includes('business')||s.includes('company')){
-  return "A business can use AI for customer support, document organization, forecasting, data analysis and workflow automation. The right solution depends on the business problem and available data.";
- }
- return "I received your question: \""+q+"\".\n\nThis is AETHER's local prototype response engine. It currently uses a small set of predefined rules, not a connected AI language model. A real AI backend is required for deeper reasoning and custom answers.";
+ if(s.includes('hello')||s.includes('hi'))
+ return 'Hello! Welcome to PROJECT AETHER.';
+
+ if(s.includes('artificial intelligence')||s.includes('what is ai'))
+ return 'Artificial Intelligence is a field of computing that develops systems for tasks such as language processing, pattern recognition and prediction.';
+
+ if(s.includes('python'))
+ return 'Python learning path:\n1. Variables\n2. Conditions and loops\n3. Functions\n4. Lists and dictionaries\n5. File handling\n6. APIs\n7. Real-world projects.';
+
+ if(s.includes('project')||s.includes('plan'))
+ return 'Project planning:\n1. Define the problem.\n2. Identify users.\n3. Choose features.\n4. Design architecture.\n5. Build a prototype.\n6. Test and improve.';
+
+ if(s.includes('student')||s.includes('study'))
+ return 'Study plan:\n1. Choose a topic.\n2. Divide it into small lessons.\n3. Practice daily.\n4. Build a mini project.\n5. Review your progress.';
+
+ if(s.includes('business'))
+ return 'AI can support businesses through customer service, document processing, forecasting and data analysis.';
+
+ return 'AETHER received your question: '+q+'\n\nThis is a local rule-based prototype. A real AI model is not connected yet.';
 }
 
-function addMessage(container,text,type){
- const d=document.createElement('div');
+function message(chat,text,type){
+ let d=document.createElement('div');
  d.className='message '+type;
  d.textContent=text;
- container.appendChild(d);
- container.scrollTop=container.scrollHeight;
+ chat.appendChild(d);
+ chat.scrollTop=chat.scrollHeight;
 }
 
-function sendToChat(inputId,chatId){
- const input=document.getElementById(inputId);
- const q=input.value.trim();
+function sendTo(inputId,chatId){
+ let input=document.getElementById(inputId);
+ let q=input.value.trim();
  if(!q)return;
- const chat=document.getElementById(chatId);
- addMessage(chat,q,'user');
- addMessage(chat,localResponse(q),'bot');
+ let chat=document.getElementById(chatId);
+ message(chat,q,'user');
+ message(chat,response(q),'bot');
  input.value='';
 }
+function send(){sendTo('question','chat')}
+function send2(){sendTo('question2','chat2')}
 
-function sendMessage(){sendToChat('question','chat')}
-function sendMessage2(){sendToChat('question2','chat2')}
-function ask(q){
- document.getElementById('question').value=q;
- sendMessage();
-}
-
-document.getElementById('fileInput').addEventListener('change',function(){
- const file=this.files[0];
- if(!file)return;
- const reader=new FileReader();
- reader.onload=()=>document.getElementById('fileOutput').textContent=reader.result;
- reader.readAsText(file);
+document.getElementById('file').addEventListener('change',function(){
+ let f=this.files[0];
+ if(!f)return;
+ let r=new FileReader();
+ r.onload=()=>document.getElementById('content').textContent=r.result;
+ r.readAsText(f);
 });
 
 function addTask(){
- const input=document.getElementById('taskInput');
- const value=input.value.trim();
+ let input=document.getElementById('task');
+ let value=input.value.trim();
  if(!value)return;
- const li=document.createElement('li');
+ let li=document.createElement('li');
  li.textContent=value;
  li.style.padding='10px';
  li.style.cursor='pointer';
- li.title='Click to mark complete';
- li.onclick=()=>{
-  li.style.textDecoration=li.style.textDecoration==='line-through'?'none':'line-through';
- };
- document.getElementById('taskList').appendChild(li);
+ li.onclick=()=>li.style.textDecoration=li.style.textDecoration?'':'line-through';
+ document.getElementById('tasks').appendChild(li);
  input.value='';
 }
 </script>
